@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Dropshipping Pro</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: #101827;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  max-width: 600px;
+  margin: 30px auto;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.logo {
+  font-size: 35px;
+}
+
+h1 {
+  color: #16c79a;
+  font-size: 27px;
+}
+
+.subtitle {
+  color: #aab6c8;
+  font-size: 14px;
+}
+
+.card {
+  background: #1c293b;
+  padding: 20px;
+  border-radius: 15px;
+  margin-bottom: 18px;
+}
+
+h2 {
+  font-size: 19px;
+  margin-top: 0;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 14px;
+  margin: 10px 0;
+  border: 1px solid #34445b;
+  border-radius: 9px;
+  background: #101827;
+  color: white;
+  font-size: 15px;
+}
+
+textarea {
+  height: 110px;
+  resize: vertical;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 9px;
+  background: #16a085;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+button:active {
+  background: #117a65;
+}
+
+.result {
+  background: #101827;
+  border-radius: 9px;
+  padding: 15px;
+  min-height: 60px;
+  white-space: pre-wrap;
+  line-height: 1.8;
+  color: #d8e2ef;
+}
+
+footer {
+  text-align: center;
+  color: #8290a5;
+  font-size: 12px;
+  margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+  <div class="logo">🚀</div>
+  <h1>AI Dropshipping Pro</h1>
+  <p class="subtitle">
+    مساعدك الذكي لإدارة أعمال الدروبشيبينغ
+  </p>
+</header>
+
+<div class="card">
+  <h2>🔎 البحث عن المنتجات</h2>
+  <input id="product" type="text"
+  placeholder="اكتب اسم المنتج الذي تبحث عنه">
+
+  <button onclick="sendTask('ابحث عن المنتج: ' + document.getElementById('product').value)">
+  تحليل المنتج
+  </button>
+</div>
+
+<div class="card">
+  <h2>📊 تحليل المنافسين</h2>
+  <textarea id="competitor"
+  placeholder="اكتب اسم المنتج أو معلومات المنافس..."></textarea>
+
+  <button onclick="sendTask('حلل المنافسين: ' + document.getElementById('competitor').value)">
+  تحليل المنافسين
+  </button>
+</div>
+
+<div class="card">
+  <h2>✍️ كتابة إعلان تسويقي</h2>
+  <input id="adproduct" type="text"
+  placeholder="اسم المنتج">
+
+  <button onclick="sendTask('اكتب إعلاناً تسويقياً للمنتج: ' + document.getElementById('adproduct').value)">
+  إنشاء إعلان
+  </button>
+</div>
+
+<div class="card">
+  <h2>🤖 المساعد الذكي</h2>
+
+  <textarea id="command"
+  placeholder="اكتب الأمر الذي تريد تنفيذه..."></textarea>
+
+  <button onclick="sendTask(document.getElementById('command').value)">
+  إرسال إلى الذكاء الاصطناعي
+  </button>
+</div>
+
+<div class="card">
+  <h2>📋 نتيجة التحليل</h2>
+  <div class="result" id="result">
+  النتائج ستظهر هنا...
+  </div>
+</div>
+
+<footer>
+  AI Dropshipping Pro © 2026
+</footer>
+
+</div>
+
+<script>
+async function sendTask(task) {
+  const result = document.getElementById("result");
+
+  if (!task.trim()) {
+    result.textContent = "يرجى كتابة طلب أولاً.";
+    return;
+  }
+
+  result.textContent = "⏳ جاري الاتصال بالمساعد الذكي...";
+
+  try {
+    const response = await fetch("/api/chat", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ message: task })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "حدث خطأ");
+    }
+
+    result.textContent = data.reply || "لم تصل إجابة.";
+
+  } catch (error) {
+    result.textContent = "حدث خطأ في الاتصال: " + error.message;
+  }
+}
+</script>
+
+</body>
+</html>
